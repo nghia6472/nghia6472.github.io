@@ -2,7 +2,7 @@
 </head><body>
 <title>Nguyen Huu Nghia | Game Designer Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chonburi&family=Playwrite+VN:wght@100..400&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chonburi&family=Playwrite+VN:wght@100..400&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chonburi&family=Playwrite+VN:wght@100..400&display=swap"></noscript>
 <style>
 /* Layout: a fixed identity column on the left (nav, wordmark, tagline) and a right column that swaps views.
    Home is an endless poster scroll; opening a poster zooms it to full screen, then a mask shrinks it into the video frame.
@@ -541,6 +541,128 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
 .keyart { margin: 0; max-width: min(560px, 100%); }
 .keyart img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(36,33,27,.25), 0 24px 50px -28px rgba(36,33,27,.55); }</style>
 
+<div id="curtain" aria-hidden="true">
+  <i class="cu-bar"><b id="cub"></b></i>
+  <span class="cu-wrap"><span class="cu-name mono">Nguyen Huu Nghia</span><span class="cu-mark">Portfolio</span></span>
+  <span class="cu-n mono"><span id="cun">0</span>%</span>
+</div>
+<script>(function(){var t0=performance.now();function f(now){if(window.__preStop)return;var n=document.getElementById('cun'),b=document.getElementById('cub');if(!n||!b)return;var v=.9*(1-Math.exp(-(now-t0)/2200));window.__preV=v;n.textContent=Math.round(v*100);b.style.transform='scaleX('+v+')';requestAnimationFrame(f)}requestAnimationFrame(f)})();</script>
+<style>
+.poster .pv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; opacity: 0; transition: opacity .45s ease; pointer-events: none; background: #000; }
+.poster .pv.on { opacity: 1; }
+/* Time Lens poster 5:7 */
+/* khung đôi: viền kem ngoài + viền tối trong */
+.poster.has-art .tl-card{position:absolute;inset:1.6cqw;border:.5cqw solid var(--tl-bg);border-radius:1cqw;overflow:hidden;
+  background:
+   radial-gradient(60% 40% at 50% 42%,#4a5630 0,transparent 70%),
+   linear-gradient(180deg,var(--tl-bg2),var(--tl-bg) 60%,#161a10)}
+.poster.has-art .tl-grain{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px}
+.poster.has-art .tl-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;text-transform:uppercase;white-space:nowrap}
+.poster.has-art .tl-top{position:absolute;top:3.6cqw;left:4.4cqw;right:4.4cqw;display:flex;justify-content:space-between;font-size:2.1cqw;letter-spacing:.2em;color:var(--tl-lime)}
+.poster.has-art .tl-top i{display:inline-block;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#E5334E;margin-right:1.2cqw;vertical-align:-.1cqw;box-shadow:0 0 1.6cqw #E5334E}
+.poster.has-art .tl-kick{position:absolute;top:11.5cqw;left:0;right:0;text-align:center;font-size:2.55cqw;letter-spacing:.48em;color:var(--tl-cream);padding-left:.48em}
+
+/* khung ngắm 4 góc */
+.poster.has-art .tl-vf i{position:absolute;width:5cqw;height:5cqw;border:0 solid var(--tl-lime);opacity:.8;z-index:3}
+.poster.has-art .tl-vf .tl-a{top:20cqw;left:6cqw;border-width:.5cqw 0 0 .5cqw;border-top-left-radius:1.2cqw}
+.poster.has-art .tl-vf .tl-b{top:20cqw;right:6cqw;border-width:.5cqw .5cqw 0 0;border-top-right-radius:1.2cqw}
+.poster.has-art .tl-vf .tl-c{top:80cqw;left:6cqw;border-width:0 0 .5cqw .5cqw;border-bottom-left-radius:1.2cqw}
+.poster.has-art .tl-vf .tl-d{top:80cqw;right:6cqw;border-width:0 .5cqw .5cqw 0;border-bottom-right-radius:1.2cqw}
+
+/* vòng tròn trung tâm */
+.poster.has-art .tl-ring{position:absolute;left:50%;top:50cqw;width:64cqw;height:64cqw;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#FCF8ED 0,#F4EEDA 45%,#D9DDB4 100%);
+  box-shadow:0 0 0 1cqw rgba(201,213,142,.18),0 0 0 3cqw rgba(201,213,142,.07),inset 0 0 5cqw rgba(85,96,51,.25)}
+.poster.has-art .tl-ring::before{content:"";position:absolute;inset:-3.4cqw;border-radius:50%;border:.35cqw dashed rgba(201,213,142,.55)}
+.poster.has-art .tl-ring::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(140,154,91,.35) 0 4deg,transparent 4deg 14deg);
+  -webkit-mask:radial-gradient(circle,transparent 40%,#000 41%,#000 100%);mask:radial-gradient(circle,transparent 40%,#000 41%,#000 100%)}
+.poster.has-art .tl-mascot{position:absolute;left:50%;top:51cqw;width:50cqw;translate:-50% -50%;rotate:-5deg;z-index:5;filter:drop-shadow(0 2.4cqw 2.4cqw rgba(0,0,0,.45))}
+
+/* chip thông số quanh vòng tròn (giống chip/vật thể quanh nhân vật ở poster Abyss) */
+.poster.has-art .tl-chip{position:absolute;z-index:6;padding:1cqw 2cqw;border-radius:99cqw;font-size:2.1cqw;letter-spacing:.14em}
+.poster.has-art .tl-c1{top:27cqw;left:6cqw;background:var(--tl-gold);color:var(--tl-bg);rotate:-8deg}
+.poster.has-art .tl-c2{top:36cqw;right:5cqw;background:#E5334E;color:#fff;rotate:7deg}
+.poster.has-art .tl-c3{top:70cqw;left:7cqw;background:var(--tl-cream);color:var(--tl-bg);rotate:6deg}
+.poster.has-art .tl-c4{top:67cqw;right:6cqw;background:var(--tl-bg);color:var(--tl-lime);border:.4cqw solid var(--tl-lime);rotate:-6deg}
+.poster.has-art .tl-star{position:absolute;z-index:6;font-size:5cqw}
+.poster.has-art .tl-s1{top:21cqw;right:22cqw}.tl-s2{top:55cqw;left:4.5cqw}.tl-s3{top:55cqw;right:4.5cqw}
+
+/* tiêu đề */
+.poster.has-art .tl-title{position:absolute;left:0;right:0;top:89cqw;text-align:center;z-index:8;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:.9;
+  font-size:18cqw;letter-spacing:.01em;color:var(--tl-cream);text-shadow:.8cqw .8cqw 0 var(--tl-olive-d),1.6cqw 1.6cqw 0 rgba(0,0,0,.35)}
+.poster.has-art .tl-band{position:absolute;left:0;right:0;top:108cqw;height:12cqw;z-index:7;display:grid;place-items:center;
+  background:var(--tl-gold);border-block:.8cqw solid var(--tl-cream);color:var(--tl-bg);
+  font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:7.2cqw;letter-spacing:.06em;line-height:1}
+.poster.has-art .tl-band::before,.poster.has-art .tl-band::after{content:"";position:absolute;left:0;right:0;height:1.1cqw;
+  background:repeating-linear-gradient(90deg,var(--tl-olive-d) 0 2cqw,transparent 2cqw 4cqw)}
+.poster.has-art .tl-band::before{top:1cqw}.tl-band::after{bottom:1cqw}
+.poster.has-art .tl-foot{position:absolute;left:0;right:0;bottom:3.6cqw;text-align:center;z-index:8;color:var(--tl-sand);font-size:1.95cqw;letter-spacing:.22em}
+.poster.has-art .tl-hr{border:0;height:.3cqw;background:var(--tl-cream);opacity:.85;margin:0 5cqw 1.8cqw}
+.poster.has-art .tl-p2{margin-top:1cqw;color:var(--tl-lime)}
+.poster.has-art{background:#FCF8ED;font-family:'Nunito',system-ui,sans-serif;display:block}
+.poster.has-art{--tl-bg:#1E2316;--tl-bg2:#2C3220;--tl-cream:#FCF8ED;--tl-sand:#E9E1C3;--tl-olive:#8C9A5B;--tl-olive-d:#556033;--tl-gold:#EFD98F;--tl-lime:#C9D58E;}
+.poster.has-art::before,.poster.has-art::after{display:none}
+:where(.poster.has-art) span{display:block}
+.poster.has-art .tl-title,.poster.has-art .tl-band{white-space:nowrap}
+.poster.has-art svg.tl-mascot{position:absolute;inset:auto;left:50%;top:51cqw;width:50cqw;height:auto;transition:none}
+.item:hover .poster.has-art svg.tl-mascot{transform:none}
+
+
+
+.poster.has-art .tl-p2{margin-top:1cqw}
+.poster.has-art .tl-hr{display:block}
+
+
+/* Portrait in the left panel (replaces the Dragon Bridge scene) */
+.scene{position:relative;min-height:170px;margin:6px 0 0;align-items:stretch}
+.scene .pf{position:absolute;left:0;bottom:0;height:100%;aspect-ratio:4/5;max-width:100%;margin:0;isolation:isolate}
+.scene .pf-sun{position:absolute;z-index:-1;right:-14%;top:-3%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2c74e,#e0892a 70%,#b5311e);opacity:.95}
+.scene .pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 6px 6px;box-shadow:0 0 0 3px var(--paper,#f4efd9),0 0 0 4.5px var(--fg,#24211b),0 18px 30px -18px rgba(36,33,27,.55);filter:saturate(.95) contrast(1.02)}
+
+/* Portrait effects (Vietnamese): trống đồng, hoa mai rơi, lồng đèn Hội An */
+.scene .pf{animation:pfFloat 7s ease-in-out infinite;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pfFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.scene .pf-sun{background:none;border-radius:0;box-shadow:none;opacity:1;right:-18%;top:-6%;width:56%;translate:calc(var(--px,0)*-10px) calc(var(--py,0)*-8px);transition:translate .6s cubic-bezier(.2,.7,.2,1);animation:pfGlow 6s ease-in-out infinite}
+.scene .pf-sun svg{display:block;width:100%;height:100%;animation:pfSpin 90s linear infinite}
+@keyframes pfSpin{to{rotate:360deg}}
+@keyframes pfGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(242,199,78,.35))}50%{filter:drop-shadow(0 0 20px rgba(242,199,78,.7))}}
+.scene .pf-shine{position:absolute;inset:0;border-radius:999px 999px 6px 6px;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,246,214,.38) 48%,rgba(255,246,214,.12) 54%,transparent 64%);background-size:260% 100%;background-position:130% 0;animation:pfShine 8s ease-in-out infinite 1.5s}
+@keyframes pfShine{0%{background-position:130% 0}35%,100%{background-position:-30% 0}}
+.scene .pf-lanterns{position:absolute;inset:0;pointer-events:none}
+.scene .ln{position:absolute;top:-10px;display:block;transform-origin:50% 0;animation:lnSwing 5s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(224,137,42,.5))}
+.scene .ln svg{display:block;width:100%;height:auto}
+.ln.l1{left:68%;width:34px;animation-delay:-.6s}.ln.l2{left:78%;width:28px;top:20px;animation-duration:6s;animation-delay:-2.4s}.ln.l3{left:88%;width:32px;top:-4px;animation-duration:5.5s;animation-delay:-1.4s}
+@keyframes lnSwing{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+@media (prefers-reduced-motion:reduce){.scene .pf,.scene .pf-sun,.scene .pf-sun svg,.scene .pf-shine,.scene .ln{animation:none!important}}
+
+/* Phone intro (home): photo + title first, then the endless list of games */
+.m-hero{display:none}
+@media (max-width:860px){
+  .m-hero{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100vh - 120px);min-height:calc(100svh - 120px);padding:10px 4px 0;margin-bottom:8px}
+  .m-hero .scene{display:block;position:relative;flex:none;width:min(42vw,170px);height:auto;aspect-ratio:4/5;min-height:0;margin:6px auto 0;align-self:center}
+  .m-hero .scene .pf{left:0;bottom:0;height:100%;width:100%;aspect-ratio:auto}
+  .m-hero .mh-eye{margin:18px 0 4px;font:700 12px/1.2 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .m-hero .mh-t{margin:0;max-width:100%;white-space:nowrap;font:400 clamp(20px,8vw,44px)/1.1 var(--f-serif);letter-spacing:-.01em;-webkit-text-fill-color:var(--gold);color:var(--gold);text-shadow:.05em .05em 0 var(--amber)}
+  .m-hero .mh-s{margin:2px 0 0;font:400 clamp(22px,7vw,30px)/1.4 var(--f-brush);color:var(--fg)}
+  .m-hero .mh-tag{max-width:21em;margin:10px 0 0;font:600 15px/1.45 var(--f-sans);color:var(--lead)}
+  .m-hero .mh-cta{margin-top:16px}
+  .m-hero .mh-cta .avail{display:inline-flex;font-size:14px;padding:9px 16px}
+  .m-hero .mh-go{margin-top:auto;padding:16px 0 58px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 13px/1.2 var(--f-sans);letter-spacing:.02em;color:var(--mute,#5d5846)}
+  .m-hero .mh-go i{font-style:normal;font-size:20px;color:var(--red,#b5311e);animation:mhBob 1.8s ease-in-out infinite}
+  @keyframes mhBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.m-hero .mh-go i{animation:none}}
+
+/* Phone header: the wordmark reads "Portfolio" */
+.mark-m1,.mark-m2{display:none}
+@media (max-width:860px){
+  .mark .mark-n,.mark .mark-t,.mark .mark-s{display:none}
+  .mark .mark-m1{display:block;font:400 34px/1.05 var(--f-serif);letter-spacing:-.01em;white-space:nowrap;-webkit-text-fill-color:var(--gold);color:var(--gold);text-shadow:.05em .05em 0 var(--amber)}
+  .mark .mark-m2{display:none}
+}
+</style>
 <div class="sky" aria-hidden="true"></div>
 <div class="floor" aria-hidden="true"><svg class="hills" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice"><path d="M0,250 L0,196 Q120,152 250,188 Q380,108 520,172 Q640,138 760,192 Q900,128 1040,186 Q1200,118 1340,182 Q1480,152 1600,192 L1600,250 Z" fill="#27425f" opacity=".14"/><path d="M0,250 L0,214 Q160,176 300,208 Q460,160 620,206 Q780,170 940,210 Q1120,164 1280,206 Q1440,178 1600,212 L1600,250 Z" fill="#24211b" opacity=".07"/></svg><svg class="wv w1" viewBox="0 0 2400 160" preserveAspectRatio="none"><path d="M0 80Q30 30 60 80T120 80Q150 30 180 80T240 80Q270 30 300 80T360 80Q390 30 420 80T480 80Q510 30 540 80T600 80Q630 30 660 80T720 80Q750 30 780 80T840 80Q870 30 900 80T960 80Q990 30 1020 80T1080 80Q1110 30 1140 80T1200 80Q1230 30 1260 80T1320 80Q1350 30 1380 80T1440 80Q1470 30 1500 80T1560 80Q1590 30 1620 80T1680 80Q1710 30 1740 80T1800 80Q1830 30 1860 80T1920 80Q1950 30 1980 80T2040 80Q2070 30 2100 80T2160 80Q2190 30 2220 80T2280 80Q2310 30 2340 80T2400 80 L2400 160 L0 160Z" fill="#27425f" opacity=".11"/><g fill="none" stroke="#27425f" stroke-width="1.6" opacity=".5"><path d="M0 80Q30 30 60 80T120 80Q150 30 180 80T240 80Q270 30 300 80T360 80Q390 30 420 80T480 80Q510 30 540 80T600 80Q630 30 660 80T720 80Q750 30 780 80T840 80Q870 30 900 80T960 80Q990 30 1020 80T1080 80Q1110 30 1140 80T1200 80Q1230 30 1260 80T1320 80Q1350 30 1380 80T1440 80Q1470 30 1500 80T1560 80Q1590 30 1620 80T1680 80Q1710 30 1740 80T1800 80Q1830 30 1860 80T1920 80Q1950 30 1980 80T2040 80Q2070 30 2100 80T2160 80Q2190 30 2220 80T2280 80Q2310 30 2340 80T2400 80"/></g></svg><svg class="wv w2" viewBox="0 0 2400 160" preserveAspectRatio="none"><defs><g id="lb" transform="scale(1.5)"><path d="M-12 3L-4 -2Q4 -4 9 -3Q11 -9 14 -10Q16 -11 18 -9L28 -8L18 -7Q15 -6 14 -4Q12 2 4 4Q-4 5 -12 3Z" stroke="none" transform="translate(14 8)"/><path d="M-1 4L-13 11M2 4L-10 13" fill="none" stroke-width="1.4" transform="translate(14 8)"/></g></defs><g fill="#27425f" stroke="#27425f" opacity=".42"><use href="#lb" x="20" y="24"/><use href="#lb" x="320" y="61"/><use href="#lb" x="620" y="38"/><use href="#lb" x="920" y="54"/><use href="#lb" x="1220" y="31"/><use href="#lb" x="1520" y="68"/><use href="#lb" x="1820" y="24"/><use href="#lb" x="2120" y="61"/></g></svg><svg class="wv w3" viewBox="0 0 2400 160" preserveAspectRatio="none"><path d="M0 160V132l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26l20 -26l20 26V160Z" fill="#24211b" opacity=".09"/></svg></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -573,11 +695,6 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
 <div class="ticker" aria-hidden="true"><div class="tk"><span>Da Nang</span><i>✦</i><span>Game design</span><i>✦</i><span>Systems</span><i>✦</i><span>Multiplayer</span><i>✦</i><span>Live interactive</span><i>✦</i><span>Balance</span><i>✦</i><span>Economy</span><i>✦</i><span>Prototyping</span><i>✦</i><span>Unity</span><i>✦</i><span>Vietnam</span><i>✦</i><span>Da Nang</span><i>✦</i><span>Game design</span><i>✦</i><span>Systems</span><i>✦</i><span>Multiplayer</span><i>✦</i><span>Live interactive</span><i>✦</i><span>Balance</span><i>✦</i><span>Economy</span><i>✦</i><span>Prototyping</span><i>✦</i><span>Unity</span><i>✦</i><span>Vietnam</span><i>✦</i></div></div>
 <div id="sp" aria-hidden="true"><i></i></div>
 <div id="wipe" aria-hidden="true"><span id="wipel"></span></div>
-<div id="curtain" aria-hidden="true">
-  <i class="cu-bar"><b id="cub"></b></i>
-  <span class="cu-wrap"><span class="cu-name mono">Nguyen Huu Nghia</span><span class="cu-mark">Portfolio</span></span>
-  <span class="cu-n mono"><span id="cun">0</span>%</span>
-</div>
 <div id="cursor" aria-hidden="true"><i></i></div>
 <div id="clab" aria-hidden="true"><span></span></div>
 <div id="cdot" aria-hidden="true"></div>
@@ -1511,6 +1628,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
   function runLoader(start) {
     var c = $('#curtain'), n = $('#cun'), b = $('#cub'), t0 = performance.now(), MIN = 1300, fontsOk = false;
     busy = true; lockBg();
+    window.__preStop = true; var base = window.__preV || 0;
     Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 2500); })])
       .then(function () { fontsOk = true; });
     function open() {
@@ -1521,7 +1639,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
         .catch(function () { c.remove(); busy = false; unlockBg(); });
     }
     (function tick(now) {
-      var p = Math.min(1, (now - t0) / MIN), e = 1 - Math.pow(1 - p, 3);
+      var p = Math.min(1, (now - t0) / MIN), e = 1 - Math.pow(1 - p, 3); e = base + (1 - base) * e;
       n.textContent = Math.round(e * 100); b.style.transform = 'scaleX(' + e + ')';
       if (p < 1 || !fontsOk) requestAnimationFrame(tick); else open();
     })(t0);
@@ -1731,122 +1849,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
   scan();
 })();
 </script>
-<style>
-.poster .pv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; opacity: 0; transition: opacity .45s ease; pointer-events: none; background: #000; }
-.poster .pv.on { opacity: 1; }
-/* Time Lens poster 5:7 */
-/* khung đôi: viền kem ngoài + viền tối trong */
-.poster.has-art .tl-card{position:absolute;inset:1.6cqw;border:.5cqw solid var(--tl-bg);border-radius:1cqw;overflow:hidden;
-  background:
-   radial-gradient(60% 40% at 50% 42%,#4a5630 0,transparent 70%),
-   linear-gradient(180deg,var(--tl-bg2),var(--tl-bg) 60%,#161a10)}
-.poster.has-art .tl-grain{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px}
-.poster.has-art .tl-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;text-transform:uppercase;white-space:nowrap}
-.poster.has-art .tl-top{position:absolute;top:3.6cqw;left:4.4cqw;right:4.4cqw;display:flex;justify-content:space-between;font-size:2.1cqw;letter-spacing:.2em;color:var(--tl-lime)}
-.poster.has-art .tl-top i{display:inline-block;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#E5334E;margin-right:1.2cqw;vertical-align:-.1cqw;box-shadow:0 0 1.6cqw #E5334E}
-.poster.has-art .tl-kick{position:absolute;top:11.5cqw;left:0;right:0;text-align:center;font-size:2.55cqw;letter-spacing:.48em;color:var(--tl-cream);padding-left:.48em}
 
-/* khung ngắm 4 góc */
-.poster.has-art .tl-vf i{position:absolute;width:5cqw;height:5cqw;border:0 solid var(--tl-lime);opacity:.8;z-index:3}
-.poster.has-art .tl-vf .tl-a{top:20cqw;left:6cqw;border-width:.5cqw 0 0 .5cqw;border-top-left-radius:1.2cqw}
-.poster.has-art .tl-vf .tl-b{top:20cqw;right:6cqw;border-width:.5cqw .5cqw 0 0;border-top-right-radius:1.2cqw}
-.poster.has-art .tl-vf .tl-c{top:80cqw;left:6cqw;border-width:0 0 .5cqw .5cqw;border-bottom-left-radius:1.2cqw}
-.poster.has-art .tl-vf .tl-d{top:80cqw;right:6cqw;border-width:0 .5cqw .5cqw 0;border-bottom-right-radius:1.2cqw}
-
-/* vòng tròn trung tâm */
-.poster.has-art .tl-ring{position:absolute;left:50%;top:50cqw;width:64cqw;height:64cqw;translate:-50% -50%;border-radius:50%;
-  background:radial-gradient(circle at 50% 40%,#FCF8ED 0,#F4EEDA 45%,#D9DDB4 100%);
-  box-shadow:0 0 0 1cqw rgba(201,213,142,.18),0 0 0 3cqw rgba(201,213,142,.07),inset 0 0 5cqw rgba(85,96,51,.25)}
-.poster.has-art .tl-ring::before{content:"";position:absolute;inset:-3.4cqw;border-radius:50%;border:.35cqw dashed rgba(201,213,142,.55)}
-.poster.has-art .tl-ring::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.5;
-  background:repeating-conic-gradient(from 0deg,rgba(140,154,91,.35) 0 4deg,transparent 4deg 14deg);
-  -webkit-mask:radial-gradient(circle,transparent 40%,#000 41%,#000 100%);mask:radial-gradient(circle,transparent 40%,#000 41%,#000 100%)}
-.poster.has-art .tl-mascot{position:absolute;left:50%;top:51cqw;width:50cqw;translate:-50% -50%;rotate:-5deg;z-index:5;filter:drop-shadow(0 2.4cqw 2.4cqw rgba(0,0,0,.45))}
-
-/* chip thông số quanh vòng tròn (giống chip/vật thể quanh nhân vật ở poster Abyss) */
-.poster.has-art .tl-chip{position:absolute;z-index:6;padding:1cqw 2cqw;border-radius:99cqw;font-size:2.1cqw;letter-spacing:.14em}
-.poster.has-art .tl-c1{top:27cqw;left:6cqw;background:var(--tl-gold);color:var(--tl-bg);rotate:-8deg}
-.poster.has-art .tl-c2{top:36cqw;right:5cqw;background:#E5334E;color:#fff;rotate:7deg}
-.poster.has-art .tl-c3{top:70cqw;left:7cqw;background:var(--tl-cream);color:var(--tl-bg);rotate:6deg}
-.poster.has-art .tl-c4{top:67cqw;right:6cqw;background:var(--tl-bg);color:var(--tl-lime);border:.4cqw solid var(--tl-lime);rotate:-6deg}
-.poster.has-art .tl-star{position:absolute;z-index:6;font-size:5cqw}
-.poster.has-art .tl-s1{top:21cqw;right:22cqw}.tl-s2{top:55cqw;left:4.5cqw}.tl-s3{top:55cqw;right:4.5cqw}
-
-/* tiêu đề */
-.poster.has-art .tl-title{position:absolute;left:0;right:0;top:89cqw;text-align:center;z-index:8;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:.9;
-  font-size:18cqw;letter-spacing:.01em;color:var(--tl-cream);text-shadow:.8cqw .8cqw 0 var(--tl-olive-d),1.6cqw 1.6cqw 0 rgba(0,0,0,.35)}
-.poster.has-art .tl-band{position:absolute;left:0;right:0;top:108cqw;height:12cqw;z-index:7;display:grid;place-items:center;
-  background:var(--tl-gold);border-block:.8cqw solid var(--tl-cream);color:var(--tl-bg);
-  font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:7.2cqw;letter-spacing:.06em;line-height:1}
-.poster.has-art .tl-band::before,.poster.has-art .tl-band::after{content:"";position:absolute;left:0;right:0;height:1.1cqw;
-  background:repeating-linear-gradient(90deg,var(--tl-olive-d) 0 2cqw,transparent 2cqw 4cqw)}
-.poster.has-art .tl-band::before{top:1cqw}.tl-band::after{bottom:1cqw}
-.poster.has-art .tl-foot{position:absolute;left:0;right:0;bottom:3.6cqw;text-align:center;z-index:8;color:var(--tl-sand);font-size:1.95cqw;letter-spacing:.22em}
-.poster.has-art .tl-hr{border:0;height:.3cqw;background:var(--tl-cream);opacity:.85;margin:0 5cqw 1.8cqw}
-.poster.has-art .tl-p2{margin-top:1cqw;color:var(--tl-lime)}
-.poster.has-art{background:#FCF8ED;font-family:'Nunito',system-ui,sans-serif;display:block}
-.poster.has-art{--tl-bg:#1E2316;--tl-bg2:#2C3220;--tl-cream:#FCF8ED;--tl-sand:#E9E1C3;--tl-olive:#8C9A5B;--tl-olive-d:#556033;--tl-gold:#EFD98F;--tl-lime:#C9D58E;}
-.poster.has-art::before,.poster.has-art::after{display:none}
-:where(.poster.has-art) span{display:block}
-.poster.has-art .tl-title,.poster.has-art .tl-band{white-space:nowrap}
-.poster.has-art svg.tl-mascot{position:absolute;inset:auto;left:50%;top:51cqw;width:50cqw;height:auto;transition:none}
-.item:hover .poster.has-art svg.tl-mascot{transform:none}
-
-
-
-.poster.has-art .tl-p2{margin-top:1cqw}
-.poster.has-art .tl-hr{display:block}
-
-
-/* Portrait in the left panel (replaces the Dragon Bridge scene) */
-.scene{position:relative;min-height:170px;margin:6px 0 0;align-items:stretch}
-.scene .pf{position:absolute;left:0;bottom:0;height:100%;aspect-ratio:4/5;max-width:100%;margin:0;isolation:isolate}
-.scene .pf-sun{position:absolute;z-index:-1;right:-14%;top:-3%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2c74e,#e0892a 70%,#b5311e);opacity:.95}
-.scene .pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 6px 6px;box-shadow:0 0 0 3px var(--paper,#f4efd9),0 0 0 4.5px var(--fg,#24211b),0 18px 30px -18px rgba(36,33,27,.55);filter:saturate(.95) contrast(1.02)}
-
-/* Portrait effects (Vietnamese): trống đồng, hoa mai rơi, lồng đèn Hội An */
-.scene .pf{animation:pfFloat 7s ease-in-out infinite;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes pfFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
-.scene .pf-sun{background:none;border-radius:0;box-shadow:none;opacity:1;right:-18%;top:-6%;width:56%;translate:calc(var(--px,0)*-10px) calc(var(--py,0)*-8px);transition:translate .6s cubic-bezier(.2,.7,.2,1);animation:pfGlow 6s ease-in-out infinite}
-.scene .pf-sun svg{display:block;width:100%;height:100%;animation:pfSpin 90s linear infinite}
-@keyframes pfSpin{to{rotate:360deg}}
-@keyframes pfGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(242,199,78,.35))}50%{filter:drop-shadow(0 0 20px rgba(242,199,78,.7))}}
-.scene .pf-shine{position:absolute;inset:0;border-radius:999px 999px 6px 6px;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,246,214,.38) 48%,rgba(255,246,214,.12) 54%,transparent 64%);background-size:260% 100%;background-position:130% 0;animation:pfShine 8s ease-in-out infinite 1.5s}
-@keyframes pfShine{0%{background-position:130% 0}35%,100%{background-position:-30% 0}}
-.scene .pf-lanterns{position:absolute;inset:0;pointer-events:none}
-.scene .ln{position:absolute;top:-10px;display:block;transform-origin:50% 0;animation:lnSwing 5s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(224,137,42,.5))}
-.scene .ln svg{display:block;width:100%;height:auto}
-.ln.l1{left:68%;width:34px;animation-delay:-.6s}.ln.l2{left:78%;width:28px;top:20px;animation-duration:6s;animation-delay:-2.4s}.ln.l3{left:88%;width:32px;top:-4px;animation-duration:5.5s;animation-delay:-1.4s}
-@keyframes lnSwing{0%,100%{rotate:-7deg}50%{rotate:7deg}}
-@media (prefers-reduced-motion:reduce){.scene .pf,.scene .pf-sun,.scene .pf-sun svg,.scene .pf-shine,.scene .ln{animation:none!important}}
-
-/* Phone intro (home): photo + title first, then the endless list of games */
-.m-hero{display:none}
-@media (max-width:860px){
-  .m-hero{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100vh - 120px);min-height:calc(100svh - 120px);padding:10px 4px 0;margin-bottom:8px}
-  .m-hero .scene{display:block;position:relative;flex:none;width:min(42vw,170px);height:auto;aspect-ratio:4/5;min-height:0;margin:6px auto 0;align-self:center}
-  .m-hero .scene .pf{left:0;bottom:0;height:100%;width:100%;aspect-ratio:auto}
-  .m-hero .mh-eye{margin:18px 0 4px;font:700 12px/1.2 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-  .m-hero .mh-t{margin:0;max-width:100%;white-space:nowrap;font:400 clamp(20px,8vw,44px)/1.1 var(--f-serif);letter-spacing:-.01em;-webkit-text-fill-color:var(--gold);color:var(--gold);text-shadow:.05em .05em 0 var(--amber)}
-  .m-hero .mh-s{margin:2px 0 0;font:400 clamp(22px,7vw,30px)/1.4 var(--f-brush);color:var(--fg)}
-  .m-hero .mh-tag{max-width:21em;margin:10px 0 0;font:600 15px/1.45 var(--f-sans);color:var(--lead)}
-  .m-hero .mh-cta{margin-top:16px}
-  .m-hero .mh-cta .avail{display:inline-flex;font-size:14px;padding:9px 16px}
-  .m-hero .mh-go{margin-top:auto;padding:16px 0 58px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 13px/1.2 var(--f-sans);letter-spacing:.02em;color:var(--mute,#5d5846)}
-  .m-hero .mh-go i{font-style:normal;font-size:20px;color:var(--red,#b5311e);animation:mhBob 1.8s ease-in-out infinite}
-  @keyframes mhBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-}
-@media (max-width:860px) and (prefers-reduced-motion:reduce){.m-hero .mh-go i{animation:none}}
-
-/* Phone header: the wordmark reads "Portfolio" */
-.mark-m1,.mark-m2{display:none}
-@media (max-width:860px){
-  .mark .mark-n,.mark .mark-t,.mark .mark-s{display:none}
-  .mark .mark-m1{display:block;font:400 34px/1.05 var(--f-serif);letter-spacing:-.01em;white-space:nowrap;-webkit-text-fill-color:var(--gold);color:var(--gold);text-shadow:.05em .05em 0 var(--amber)}
-  .mark .mark-m2{display:none}
-}
-</style>
 <script>
 /* Hover a game banner for ~0.75s -> its short review video plays over the banner; when it ends (or the mouse leaves) the banner returns. */
 (function () {
