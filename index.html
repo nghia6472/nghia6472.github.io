@@ -774,7 +774,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
   var TL_ART = '<span class="tl-card"><span class="tl-top tl-mono"><span><i></i>REC</span><span>ON ZALO · FACEBOOK</span></span><span class="tl-kick tl-mono">Mỗi khoảnh khắc khác</span><span class="tl-vf"><i class="tl-a"></i><i class="tl-b"></i><i class="tl-c"></i><i class="tl-d"></i></span><span class="tl-ring"></span><span class="tl-chip tl-mono tl-c1">ISO 800</span><span class="tl-chip tl-mono tl-c2">● F/2.8</span><span class="tl-chip tl-mono tl-c3">1/125</span><span class="tl-chip tl-mono tl-c4">150K / NGÀY</span><span class="tl-star tl-s1">✨</span><span class="tl-star tl-s2">🍃</span><span class="tl-star tl-s3">⭐</span><svg class="tl-mascot" viewBox="0 0 240 200" aria-hidden="true"><rect x="70" y="14" width="64" height="40" rx="14" fill="#8C9A5B"/><rect x="14" y="36" width="212" height="148" rx="48" fill="#A7B27A"/><rect x="14" y="36" width="212" height="148" rx="48" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/><circle cx="120" cy="108" r="58" fill="#fff"/><circle cx="120" cy="108" r="52" fill="none" stroke="#8C9A5B" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity=".75"/><circle cx="120" cy="108" r="46" fill="#F4EEDA"/><circle cx="102" cy="98" r="7" fill="#454E2F"/><circle cx="138" cy="98" r="7" fill="#454E2F"/><circle cx="104" cy="96" r="2.4" fill="#fff"/><circle cx="140" cy="96" r="2.4" fill="#fff"/><path d="M104 118q16 16 32 0" stroke="#454E2F" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="92" cy="114" rx="9" ry="5" fill="#8C9A5B" opacity=".6"/><ellipse cx="148" cy="114" rx="9" ry="5" fill="#8C9A5B" opacity=".6"/><path d="M86 82a40 40 0 0 1 20-14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><g fill="none" stroke="#556033" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M88 80v-8h8"/><path d="M144 72h8v8"/><path d="M152 136v8h-8"/><path d="M96 144h-8v-8"/></g><circle cx="196" cy="62" r="8" fill="#fff"/></svg><span class="tl-title">TIME LENS</span><span class="tl-band">THUÊ MÁY ẢNH</span><span class="tl-foot tl-mono"><span class="tl-hr"></span><span class="tl-p">Máy · Lens · Phụ kiện · Tư vấn · Đặt nhanh</span><span class="tl-p tl-p2">120 Hoàng Minh Thảo · 0911 766 487</span></span><span class="tl-grain"></span></span>';
   function poster(m) {
     if (m.art) return '<span class="poster has-art" role="img" aria-label="' + esc(m.title) + ' poster">' + TL_ART + '</span>';
-    if (m.img) return '<span class="poster has-img ' + m.font + '"><img src="' + esc(m.img) + '" alt="' + esc(m.title) + ' key art" loading="lazy" decoding="async" draggable="false"></span>';
+    if (m.img) return '<span class="poster has-img ' + m.font + '"><img src="' + esc(m.img) + '" alt="' + esc(m.title) + ' key art" decoding="async" draggable="false"></span>';
     var i, art, INK = '#24211b', RED = '#b5311e', GOLD = '#d9a521', CHAM = '#27425f', PAPER = '#f4efd9';
     var SKY = [[RED, GOLD], [CHAM, '#3f6489'], ['#1f2c28', '#33463f'], [CHAM, '#3f6489']][m.v];
     var rays = function (cx, cy, r0, r1, n, fill) {
@@ -1631,6 +1631,17 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
     window.__preStop = true; var base = window.__preV || 0;
     Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 2500); })])
       .then(function () { fontsOk = true; });
+    /* hold the curtain until the poster art is downloaded and decoded (max 12 s), so nothing loads in view */
+    var imgsOk = false;
+    (function () {
+      var urls = GAMES.map(function (g) { return g.img; }).filter(Boolean).concat(['img/portrait.jpg']);
+      var jobs = urls.map(function (u) {
+        return new Promise(function (res) {
+          var im = new Image(); im.onerror = res; im.onload = function () { (im.decode ? im.decode() : Promise.resolve()).then(res, res); }; im.src = u;
+        });
+      });
+      Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 12000); })]).then(function () { imgsOk = true; });
+    })();
     function open() {
       start();
       c.classList.add('go');
@@ -1639,9 +1650,9 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
         .catch(function () { c.remove(); busy = false; unlockBg(); });
     }
     (function tick(now) {
-      var p = Math.min(1, (now - t0) / MIN), e = 1 - Math.pow(1 - p, 3); e = base + (1 - base) * e;
+      var p = Math.min(1, (now - t0) / MIN), e = 1 - Math.pow(1 - p, 3); e = base + (1 - base) * e; if (!(fontsOk && imgsOk)) e = Math.min(e, 0.97);
       n.textContent = Math.round(e * 100); b.style.transform = 'scaleX(' + e + ')';
-      if (p < 1 || !fontsOk) requestAnimationFrame(tick); else open();
+      if (p < 1 || !fontsOk || !imgsOk) requestAnimationFrame(tick); else open();
     })(t0);
   }
 
