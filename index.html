@@ -560,6 +560,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
     <span class="mark-n">Nguyen Huu</span>
     <span class="mark-t">Nghia</span>
     <span class="mark-s">Game Designer</span>
+    <span class="mark-m1" aria-hidden="true">Portfolio</span>
   </a>
     <div class="sb-mid"><a class="avail" href="https://mail.google.com/mail/?view=cm&fs=1&to=nghia6472@gmail.com" target="_blank" rel="noopener"><i></i><span>Contact Me</span></a>
     <dl class="facts"><div><dt>Focus</dt><dd>Mechanics · Balance · Multiplayer</dd></div><div><dt>Tools</dt><dd>Unity · Photon · PlayFab</dd></div><div><dt>Base</dt><dd>Da Nang · Vietnam</dd></div></dl></div>
@@ -713,6 +714,33 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
   var mq3 = window.matchMedia ? matchMedia('(min-width: 1000px)') : { matches: true };
 
   var WEBP = { art: true, title: 'Time Lens', tag: 'Camera rental website with a combo advisor', kind: 'website', year: 2026, c1: '#27425f', c2: '#d9a521', v: 3, font: 'serif', credits: { 'Status': 'Website' } };
+  /* Phone intro: personal photo + portfolio title, shown before the endless list of games. Reuses the photo and Contact button from the side panel. */
+  function heroHTML() {
+    if (FINE) return '';
+    var sc = document.querySelector('.side .scene'), av = document.querySelector('.side .avail'), tg = document.querySelector('.side .tag');
+    return '<section class="m-hero" aria-label="Introduction">' +
+      (sc ? sc.outerHTML.replace(/tdg/g, 'tdgm') : '') +
+      '<p class="mh-eye">Game Design Portfolio</p>' +
+      '<h1 class="mh-t">' + esc(FULL_NAME) + '</h1>' +
+      '<p class="mh-s">Game Designer</p>' +
+      (tg ? '<p class="mh-tag">' + esc(tg.textContent.replace(/^Game Designer\.\s*/, '')) + '</p>' : '') +
+      (av ? '<div class="mh-cta">' + av.outerHTML + '</div>' : '') +
+      '<button class="mh-go" type="button" data-act="m-scroll"><span>Scroll down to see my games</span><i aria-hidden="true">↓</i></button>' +
+      '</section>';
+  }
+  /* Shrink the name until it fits on one line. Measured after the web fonts load, because Chonburi is much wider than the fallback serif. */
+  function fitHero() {
+    var h = document.querySelector('.m-hero .mh-t');
+    if (!h || !h.offsetParent) return;
+    var box = h.parentNode.clientWidth - 12, r = document.createRange();
+    h.style.fontSize = '100px'; r.selectNodeContents(h);
+    var w = r.getBoundingClientRect().width;
+    if (!w || box <= 0) { h.style.fontSize = ''; return; }
+    h.style.fontSize = Math.max(18, Math.min(52, Math.floor(100 * box / w * 0.97))) + 'px';
+  }
+  window.addEventListener('resize', fitHero);
+  window.addEventListener('orientationchange', function () { setTimeout(fitHero, 200); });
+  if (document.fonts) { if (document.fonts.ready) document.fonts.ready.then(fitHero); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitHero); }
   function viewHome() {
     var n = 2, copies = FINE ? 3 : 4, list = [], k;
     var items = GAMES.map(function (m, i) {
@@ -732,7 +760,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
     }
     var html = '', b;
     for (b = 0; b < copies; b++) html += block(FINE ? b !== 1 : b !== 0);
-    return '<section class="inf"><h1 class="sr">Projects by ' + esc(ARTIST) + '</h1>' + html + '</section>';
+    return heroHTML() + '<section class="inf"><h2 class="sr">Projects by ' + esc(ARTIST) + '</h2>' + html + '</section>';
   }
 
   function statsHTML(a) {
@@ -843,14 +871,15 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
       return '<li><a class="lrow glow" href="' + l[2] + '" target="_blank" rel="noopener" data-cursor="Open"><span class="lk">' + l[0] + '</span><span class="lu">' + l[1] + '</span><span class="la" aria-hidden="true">↗</span></a></li>';
     }).join('');
     var exp = [
-      ['Game Design Intern · Gear Games', 'Internship · Da Nang (Hybrid) · Game Design Documents, Maya', 'Nov 2026 – Present'],
-      ['Freelance Game Designer', 'Remote · Leading the design direction of The Restless Spirit, a Vietnamese horror game', 'Dec 2025 – Present'],
-      ['Lead Game Designer · DTU Rivals', 'Duy Tan University · Apprenticeship · Unity, Photon, PlayFab', 'Dec 2022 – Nov 2026'],
-      ['Student team lead', 'Duy Tan University · Full GDD and playable prototype of a competitive multiplayer game', 'Dec 2022 – Dec 2025']
+      ['Game Designer · AhaSlides', 'Freelance · Remote · Da Nang', 'Dec 2026 – Present'],
+      ['Freelance Game Designer', 'Remote · Leading design direction for The Restless Spirit, a realistic Vietnamese horror game: core gameplay pillars, atmospheric tension, environmental mechanics and narrative-driven puzzles. Maintaining the GDD and pipeline standards with 10+ artists and programmers; building prototypes, lighting and audio event triggers.', 'Dec 2025 – Present'],
+      ['Game Design Intern · Gear Games', 'Internship · Da Nang (Hybrid) · Game Design Documents, Autodesk Maya', 'Jun 2026 – Nov 2026'],
+      ['Lead Game Designer · DTU Rivals', 'Duy Tan University · Apprenticeship · Core combat, character balance and economy design, plus combat scenario tools, with 10+ engineers · Unity, Photon, PlayFab', 'Dec 2022 – Nov 2026'],
+      ['University Student · Team lead', 'Duy Tan University · Led a student team on a full GDD and playable prototype of a competitive multiplayer game; scripting and feedback loops for player experience', 'Dec 2022 – Dec 2025']
     ];
     var bg2 = [
       ['Duy Tan University', 'Bachelor’s degree, Game', '2022 – 2026'],
-      ['English', 'Professional working proficiency · TOEIC 550+', 'Language']
+      ['English', 'Professional working proficiency · TOEIC certified (CEFR B1+, Nov 2026)', 'Language']
     ];
     var row = function (r) { return '<li><span>' + esc(r[0]) + '<small>' + esc(r[1]) + '</small></span><span style="white-space:nowrap;font:500 12px/1.4 var(--f-mono);letter-spacing:0;color:var(--mute)">' + esc(r[2]) + '</span></li>'; };
     var both = !!(CV_URL || EMAIL);
@@ -1128,7 +1157,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
       bg.style.setProperty('--b2', GAMES[state.game].c2);
     }
     if (typeof revealBase === 'number') reveal(revealBase, false);
-    if (state.view === 'home') requestAnimationFrame(initInf);
+    if (state.view === 'home') { requestAnimationFrame(initInf); requestAnimationFrame(fitHero); }
     if (state.view !== 'home') teardownInf();
     document.body.classList.toggle('game-live', state.view === 'games' && state.previewing);
     if (state.view !== 'home') runCounts(activeRoot(), typeof revealBase === 'number' ? 700 : 1500);
@@ -1419,6 +1448,7 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
     else if (act === 'm3-rot') { m3Rot(el); }
     else if (act === 'm3-reset') { m3Reset(); }
     else if (act === 'm3-full') { m3Full(); }
+    else if (act === 'm-scroll') { var inf = document.querySelector('.inf'); if (inf) window.scrollTo({ top: inf.getBoundingClientRect().top + window.scrollY - (document.querySelector('.side') ? document.querySelector('.side').offsetHeight : 0) - 8, behavior: RM ? 'auto' : 'smooth' }); }
     else if (act === 'preview') { var fr = el.closest('.hv').querySelector('.frame'); fr.innerHTML = '<iframe src="' + el.dataset.src + '" title="Website preview" loading="lazy"></iframe>'; el.hidden = true; }
   });
 
@@ -1790,6 +1820,32 @@ a.avail i {background:var(--amber);animation:pinga 2.2s ease-out infinite}
 .ln.l1{left:68%;width:34px;animation-delay:-.6s}.ln.l2{left:78%;width:28px;top:20px;animation-duration:6s;animation-delay:-2.4s}.ln.l3{left:88%;width:32px;top:-4px;animation-duration:5.5s;animation-delay:-1.4s}
 @keyframes lnSwing{0%,100%{rotate:-7deg}50%{rotate:7deg}}
 @media (prefers-reduced-motion:reduce){.scene .pf,.scene .pf-sun,.scene .pf-sun svg,.scene .pf-shine,.scene .ln{animation:none!important}}
+
+/* Phone intro (home): photo + title first, then the endless list of games */
+.m-hero{display:none}
+@media (max-width:860px){
+  .m-hero{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100vh - 120px);min-height:calc(100svh - 120px);padding:10px 4px 0;margin-bottom:8px}
+  .m-hero .scene{display:block;position:relative;flex:none;width:min(42vw,170px);height:auto;aspect-ratio:4/5;min-height:0;margin:6px auto 0;align-self:center}
+  .m-hero .scene .pf{left:0;bottom:0;height:100%;width:100%;aspect-ratio:auto}
+  .m-hero .mh-eye{margin:18px 0 4px;font:700 12px/1.2 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .m-hero .mh-t{margin:0;max-width:100%;white-space:nowrap;font:400 clamp(20px,8vw,44px)/1.1 var(--f-serif);letter-spacing:-.01em;-webkit-text-fill-color:var(--gold);color:var(--gold);text-shadow:.05em .05em 0 var(--amber)}
+  .m-hero .mh-s{margin:2px 0 0;font:400 clamp(22px,7vw,30px)/1.4 var(--f-brush);color:var(--fg)}
+  .m-hero .mh-tag{max-width:21em;margin:10px 0 0;font:600 15px/1.45 var(--f-sans);color:var(--lead)}
+  .m-hero .mh-cta{margin-top:16px}
+  .m-hero .mh-cta .avail{display:inline-flex;font-size:14px;padding:9px 16px}
+  .m-hero .mh-go{margin-top:auto;padding:16px 0 58px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 13px/1.2 var(--f-sans);letter-spacing:.02em;color:var(--mute,#5d5846)}
+  .m-hero .mh-go i{font-style:normal;font-size:20px;color:var(--red,#b5311e);animation:mhBob 1.8s ease-in-out infinite}
+  @keyframes mhBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.m-hero .mh-go i{animation:none}}
+
+/* Phone header: the wordmark reads "Portfolio" */
+.mark-m1,.mark-m2{display:none}
+@media (max-width:860px){
+  .mark .mark-n,.mark .mark-t,.mark .mark-s{display:none}
+  .mark .mark-m1{display:block;font:400 34px/1.05 var(--f-serif);letter-spacing:-.01em;white-space:nowrap;-webkit-text-fill-color:var(--gold);color:var(--gold);text-shadow:.05em .05em 0 var(--amber)}
+  .mark .mark-m2{display:none}
+}
 </style>
 <script>
 /* Hover a game banner for ~0.75s -> its short review video plays over the banner; when it ends (or the mouse leaves) the banner returns. */
